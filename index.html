@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Adeeb Tech Lab Dashboard</title>
+    <link rel="icon" type="image/png" href="logo.png" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+    <meta name="color-scheme" content="light dark">
+    <style>
+      :root{
+        --bg: #f4fbff;
+        --primary: #222c72;
+        --accent: #e0ab1d;
+        --card: #ffffff;
+        --muted:#6b7280;
+        --shadow: 0 8px 24px rgba(23,38,83,0.08);
+        --glass: rgba(255,255,255,0.6);
+      }
+      *{
+        box-sizing:border-box;
+        margin:0;
+        padding:0;
+        font-family:'Poppins',sans-serif}
+      html,body{
+        height:100%
+    }
+      body{
+        background:var(--bg);
+        color:#111;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        padding:28px;
+      }
+      .container{
+        width:100%;
+        max-width:1180px;
+        background:linear-gradient(180deg,rgba(255,255,255,0.9),rgba(255,255,255,0.98));
+        border-radius:14px;
+        box-shadow:var(--shadow);
+        overflow:hidden;
+        display:grid;
+        grid-template-columns:1fr 420px;
+        gap:24px;
+        padding:28px;
+      }
+      header.site-header{
+        grid-column:1/-1;
+        display:flex;
+        align-items:center;
+        gap:16px;
+      }
+      .brand{
+        display:flex;
+        align-items:center;
+        gap:14px;
+      }
+      .brand img{
+        width:56px;
+        height:56px;
+        border-radius:10px;
+      }
+
+      .brand h1{
+        font-size:20px;
+        color:var(--primary);
+        letter-spacing:0.2px;
+      }
+      .header-actions{
+        margin-left:auto;
+        display:flex;
+        gap:10px;
+        align-items:center;
+      }
+      .corner-btn{
+        background:var(--primary);
+        color:#fff;
+        padding:10px 14px;
+        border-radius:12px;
+        border:none;
+        cursor:pointer;
+        font-weight:700;
+      }
+      .corner-btn.secondary{
+        background:#fff;
+        color:var(--primary);
+        border:1px solid rgba(34,44,114,0.08);
+      }
+
+      /* left column */
+      .left{
+        padding:6px 2px;
+        display:flex;
+        flex-direction:column;
+        gap:18px;
+      }
+      .clock-row{
+        display:flex;
+        gap:12px;
+        align-items:center;
+      }
+      .clock {
+        display:flex;
+        gap:8px;
+      }
+      .time-box{
+        background:var(--card);
+        padding:18px 22px;
+        border-radius:12px;
+        box-shadow:var(--shadow);
+        min-width:84px;
+        text-align:center;
+      }
+      .time-box .val{
+        font-size:28px;
+        font-weight:700;
+        color:var(--primary);
+      }
+      .date-box{
+        background:var(--card);
+        padding:12px 16px;
+        border-radius:12px;
+        box-shadow:var(--shadow);
+        color:var(--muted);
+      }
+
+      .weather-row{
+        display:flex;
+        gap:12px;
+        align-items:center;
+      }
+      .weather-card{
+        background:linear-gradient(180deg,var(--primary),#2b2f7f);
+        color:#fff;
+        padding:12px 16px;
+        border-radius:12px;
+        box-shadow:var(--shadow);
+        display:flex;
+        gap:10px;
+        align-items:center;
+      }
+      .help-section{
+        margin-top:6px;
+      }
+      .divider{
+        display:flex;
+        align-items:center;
+        gap:12px;
+      }
+      .divider .line{
+        flex:1;
+        height:2px;
+        background:var(--primary);
+        opacity:0.12;
+      }
+      .cards{
+        display:flex;
+        gap:12px;
+        margin-top:8px;
+      }
+      .help-card{
+        flex:1;
+        background:var(--card);
+        padding:14px;
+        border-radius:12px;
+        box-shadow:var(--shadow);
+        text-align:center;
+        cursor:pointer;
+        transition:transform .18s ease;
+      }
+      .help-card img{
+        width:54px;
+        height:54px;
+        margin-bottom:8px;
+      }
+      .help-card:hover{
+        transform:translateY(-6px);
+      }
+      /* right column */
+      .right{
+        padding:6px 8px;
+        display:flex;
+        flex-direction:column;
+        gap:16px;
+      }
+      .search-container{
+        display:flex;
+        gap:8px;
+        align-items:center;
+      }
+      .search-box{
+        flex:1;
+        background:var(--card);
+        padding:10px;
+        border-radius:12px;
+        display:flex;
+        align-items:center;
+        gap:8px;
+        box-shadow:var(--shadow);
+      }
+      .search-box input{
+        flex:1;
+        border:none;
+        outline:none;
+        background:transparent;
+        padding:8px;
+        font-size:14px;
+      }
+      .btn-icon{
+        background:var(--primary);
+        color:#fff;
+        border:none;
+        padding:10px;
+        border-radius:10px;
+        cursor:pointer;
+      }
+
+      .carousel{
+        background:var(--card);
+        padding:12px;
+        border-radius:12px;
+        box-shadow:var(--shadow);
+        position:relative;
+        overflow:hidden;
+      }
+      .carousel img{
+        width:100%;
+        height:260px;
+        object-fit:fill;
+        border-radius:10px;
+      }
+      .carrow{
+        position:absolute;
+        top:50%;
+        transform:translateY(-50%);
+        width:40px;
+        height:40px;
+        border-radius:50%;
+        border:none;
+        background:var(--primary);
+        color:#fff;
+        cursor:pointer;
+      }
+      .carrow.left{
+        left:12px
+    }
+      .carrow.right{
+        right:12px
+    }
+      .dots{
+        display:flex;
+        gap:8px;
+        justify-content:center;
+        margin-top:10px;
+      }
+      .dot{
+        width:10px;
+        height:10px;
+        border-radius:50%;
+        background:#e6e6e6;
+      }
+      .dot.active{
+        background:var(--primary);
+      }
+
+      .more-apps{
+        display:flex;
+        gap:12px;
+        justify-content:center;
+      }
+      .app{
+        background:var(--card);
+        padding:10px;
+        border-radius:10px;
+        box-shadow:var(--shadow);
+        min-width:84px;
+        text-align:center;
+        cursor:pointer;
+      }
+
+      footer.site-footer{
+        grid-column:1/-1;
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        padding-top:6px;
+        border-top:1px solid rgba(34,44,114,0.04);
+      }
+      .socials{
+        display:flex;
+        gap:12px;
+      }
+      .socials a{
+        color:var(--primary);
+        font-size:18px;
+      }
+
+      /* ai panel */
+      .ai-panel{
+        position:fixed;
+        right:-380px;
+        top:0;
+        width:360px;
+        height:100vh;
+        background:var(--card);
+        box-shadow:-20px 0 40px rgba(0,0,0,0.08);
+        padding:18px;
+        transition:right .28s ease;
+        z-index:9999;
+      }
+      .ai-panel.open{
+        right:0
+    }
+      .ai-list{
+        display:flex;
+        flex-direction:column;
+        gap:10px;
+        margin-top:12px;
+      }
+      .ai-item{
+        display:flex;
+        gap:10px;
+        align-items:center;
+        padding:12px;
+        border-radius:10px;
+        border:1px solid rgba(34,44,114,0.06);
+        cursor:pointer;
+      }
+      .ai-item .icon{
+        width:44px;
+        height:44px;
+        border-radius:8px;
+        background:#eef2ff;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+      }
+
+      /* modal */
+      .modal{
+        position:fixed;
+        right:24px;
+        top:80px;
+        width:320px;
+        height:calc(100vh - 160px);
+        background:var(--card);
+        box-shadow:0 20px 40px rgba(0,0,0,0.08);
+        border-radius:12px;
+        padding:14px;
+        overflow:auto;
+        display:none;
+        z-index:9998;
+      }
+      .modal.open{
+        display:block;
+      }
+      .app-grid{
+        display:grid;
+        grid-template-columns:repeat(3,1fr);
+        gap:10px;
+      }
+      .app-item{
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+        gap:6px;
+        cursor:pointer;
+      }
+      .app-item img{
+        width:38px;
+        height:38px;
+      }
+      .modal .modal-header{
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        margin-bottom:10px;
+      }
+
+      /* responsive */
+      @media (max-width:980px){.container{grid-template-columns:1fr;}}
+      @media (max-width:480px){.carousel img{height:180px}}
+            /* Auto-scaling grid cards */
+        .card-grid, .grid, .cards-container {
+            display: grid !important;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)) !important;
+            gap: 20px !important;
+            width: 100%;
+        }
+
+        .card, .dashboard-card, .box {
+            width: 100% !important;
+            height: auto;
+            padding: 20px;
+            border-radius: 12px;
+            background: #ffffff;
+        }
+    </style>
+      <!-- Icon Libraries -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" />
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+    <style>
+        header, .header, .top-header {
+            position: fixed !important;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 2000;
+        }
+    </style>
+    <style>
+        /* Fix header overlap by creating space below fixed header */
+        body {
+            padding-top: 80px !important;
+        }
+
+        header, .header, .top-header {
+            position: fixed !important;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 3000;
+            background: #fff;
+        }
+
+        /* Responsive layout for all laptop & desktop screens */
+        @media (max-width: 1366px) {
+            body {
+                zoom: 0.92;
+            }
+        }
+
+        @media (max-width: 1280px) {
+            body {
+                zoom: 0.88;
+            }
+        }
+
+        @media (max-width: 1152px) {
+            body {
+                zoom: 0.82;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            body {
+                zoom: 0.75;
+            }
+        }
+
+        /* Mobile handling (optional future expansion) */
+        @media (max-width: 768px) {
+            header {
+                height: auto;
+            }
+            body {
+                padding-top: 120px !important;
+            }
+        }
+    </style>
+</head>
+  <body>
+    <div class="container" role="application">
+      <header class="site-header">
+        <div class="brand">
+          <img src="Assets/ATLab 3d logo DP 14 AGAST.png" alt="Adeeb Tech Lab logo" />
+          <h1>Adeeb Tech Lab</h1>
+        </div>
+        <div class="header-actions">
+          <button class="corner-btn" id="todoBtn">ToDo List</button>
+          <button class="corner-btn secondary" id="googleBtn">Google Apps</button>
+        </div>
+      </header>
+
+      <main class="left">
+        <div class="clock-row">
+          <div class="clock">
+            <div class="time-box"><div class="val" id="hours">00</div><div class="muted">Hrs</div></div>
+            <div class="time-box"><div class="val" id="minutes">00</div><div class="muted">Min</div></div>
+            <div class="time-box"><div class="val" id="seconds">00</div><div class="muted">Sec</div></div>
+          </div>
+          <div class="date-box" id="date">Loading date...</div>
+        </div>
+
+        <div class="weather-row">
+          <div class="weather-card" aria-live="polite">
+            <i class="fa-solid fa-temperature-three-quarters" style="font-size:20px"></i>
+            <div>
+              <div id="tempVal">--°C</div>
+              <div style="font-size:12px;opacity:0.9">Current temp</div>
+            </div>
+          </div>
+          <div class="weather-card" style="background:#fff;color:var(--primary);">
+            <i class="fa-solid fa-location-dot" style="font-size:20px;color:var(--primary)"></i>
+            <div>
+              <div id="location">Detecting location...</div>
+              <div style="font-size:12px;color:var(--muted)">Location</div>
+            </div>
+          </div>
+        </div>
+
+        <section class="help-section">
+          <div class="divider"><div class="line"></div><div style="font-weight:700;color:var(--primary);padding-left:10px">Help Centre</div><div class="line"></div></div>
+          <div class="cards" role="list">
+            <div class="help-card" id="liveChat" role="listitem" title="Live Chat">
+              <img src="Assets/live_chat.svg" alt="Live Chat" />
+              <div style="font-weight:700">Live Chat</div>
+            </div>
+            <div class="help-card" id="announcement" role="listitem" title="Announcements">
+              <img src="Assets/ATLab 3d logo DP 14 AGAST.png" alt="Announcements" />
+              <div style="font-weight:700">Announcements</div>
+            </div>
+            <div class="help-card" id="contact" role="listitem" title="Contact">
+              <img src="Assets/phone_email.svg" alt="Contact" />
+              <div style="font-weight:700">Contact No#</div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <aside class="right">
+        <div class="search-container">
+          <div class="search-box" role="search">
+            <input id="searchInput" type="text" placeholder="Search anything here..." aria-label="Search input" />
+            <button id="voiceBtn" class="btn-icon" title="Voice search"><i class="fa-solid fa-microphone"></i></button>
+            <button id="searchBtn" class="btn-icon" title="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+          </div>
+        </div>
+
+        <div class="carousel" aria-roledescription="carousel">
+          <button class="carrow left" id="prev">‹</button>
+          <img id="slide" src="Assets/fee_structure_ads.jpg" alt="Slide image" />
+          <button class="carrow right" id="next">›</button>
+          <div class="dots" id="dots" aria-hidden="false"></div>
+          
+        </div>
+
+        <div class="divider" style="margin-top:6px"><div class="line"></div><div style="font-weight:700;color:var(--primary);padding-left:10px">More App</div><div class="line"></div></div>
+        <div class="more-apps">
+          <div class="app" onclick="window.open('https://adeeb-technology-lab.blogspot.com/search/label/Extension')"><img src="Assets/charome.png" alt="Extension" style="width:28px;height:28px"><div style="font-size:13px;margin-top:6px">Extension</div></div>
+          <div class="app" onclick="window.open('https://adeeb-technology-lab.blogspot.com/search/label/Software')"><img src="Assets/softwaer.png" alt="Software" style="width:28px;height:28px"><div style="font-size:13px;margin-top:6px">Software</div></div>
+          <div class="app" onclick="window.open('https://adeeb-technology-lab.blogspot.com/search/label/Application')"><img src="Assets/app.png" alt="Mobile App" style="width:28px;height:28px"><div style="font-size:13px;margin-top:6px">Mobile App</div></div>
+        </div>
+
+        <footer class="site-footer">
+          <div class="socials" aria-label="social links">
+            <a href="https://www.facebook.com/AdeebTechnologyLab" aria-label="facebook"><i class="fa-brands fa-facebook"></i></a>
+            <a href="#" aria-label="twitter"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="https://www.instagram.com/adeebtechlab?igsh=MTY5azF4NGNhNm1jcQ==" aria-label="instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="linkedin"><i class="fa-brands fa-linkedin"></i></a>
+            <a href="https://www.youtube.com/@AdeebTechLab" aria-label="youtube"><i class="fa-brands fa-youtube"></i></a>
+            <a href="https://whatsapp.com/channel/0029VaCeeBg4inos1Eqtbc43" aria-label="whatsapp"><i class="fa-brands fa-whatsapp"></i></a>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <button class="corner-btn" id="aiBtn">AI Tools</button>
+            <button class="corner-btn secondary" id="bookmarkBtn">Bookmarks</button>
+          </div>
+        </footer>
+      </aside>
+
+      <!-- Google Apps Modal -->
+      <div id="googleModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="googleModalTitle">
+        <div class="modal-header"><h3 id="googleModalTitle">Google Apps</h3><button id="closeModal" class="corner-btn secondary" aria-label="Close">Close</button></div>
+        <div class="app-grid" id="googleAppsGrid">
+          <!-- App items - same list as original, kept links identical -->
+          <div class="app-item" onclick="openApp('https://myaccount.google.com')">
+            <img src="Assets/GoogleApps/Account.png" alt="Account"><p>Account</p></div>
+          <div class="app-item" onclick="openApp('https://www.blogger.com')">
+            <img src="Assets/GoogleApps/Blogger.png" alt="Blogger"><p>Blogger</p></div>
+          <div class="app-item" onclick="openApp('https://www.google.com')">
+            <img src="Assets/GoogleApps/Search.png" alt="Search"><p>Search</p></div>
+          <div class="app-item" onclick="openApp('https://www.youtube.com/')"
+          ><img src="Assets/GoogleApps/YouTube.png" alt="YouTube"><p>YouTube</p></div>
+          <div class="app-item" onclick="openApp('https://keep.google.com/')">
+            <img src="Assets/GoogleApps/Keep.png" alt="Keep"><p>Keep</p></div>
+          <div class="app-item" onclick="openApp('https://meet.google.com/')">
+            <img src="Assets/GoogleApps/Meeting.png" alt="Meet"><p>Meeting</p></div>
+          <div class="app-item" onclick="openApp('https://www.google.com/maps')">
+            <img src="Assets/GoogleApps/Maps.png" alt="Maps"><p>Maps</p></div>
+          <div class="app-item" onclick="openApp('https://gemini.google.com/')">
+            <img src="Assets/GoogleApps/Gemini.png" alt="Gemini"><p>Gemini</p></div>
+          <div class="app-item" onclick="openApp('https://news.google.com/')">
+            <img src="Assets/GoogleApps/News.png" alt="News"><p>News</p></div>
+          <div class="app-item" onclick="openApp('https://mail.google.com/')">
+            <img src="Assets/GoogleApps/Mail.png" alt="Mail"><p>Mail</p></div>
+          <div class="app-item" onclick="openApp('https://mail.google.com/chat')">
+            <img src="Assets/GoogleApps/Chat.png" alt="Chat"><p>Chat</p></div>
+          <div class="app-item" onclick="openApp('https://contacts.google.com/')">
+            <img src="Assets/GoogleApps/Contacts.png" alt="Contacts"><p>Contacts</p></div>
+          <div class="app-item" onclick="openApp('https://drive.google.com/')">
+            <img src="Assets/GoogleApps/Drive.png" alt="Drive"><p>Drive</p></div>
+          <div class="app-item" onclick="openApp('https://calendar.google.com/')">
+            <img src="Assets/GoogleApps/Calendar.png" alt="Calendar"><p>Calendar</p></div>
+          <div class="app-item" onclick="openApp('https://play.google.com/')">
+            <img src="Assets/GoogleApps/Play.png" alt="Play"><p>Play</p></div>
+          <div class="app-item" onclick="openApp('https://translate.google.com/')">
+            <img src="Assets/GoogleApps/Translate.png" alt="Translate"><p>Translate</p></div>
+          <div class="app-item" onclick="openApp('https://photos.google.com/')">
+            <img src="Assets/GoogleApps/Photos.png" alt="Photos"><p>Photos</p></div>
+          <div class="app-item" onclick="openApp('https://myadcenter.google.com/')">
+            <img src="Assets/GoogleApps/Myadcenter.png" alt="MyAdCenter"><p>MyAdcenter</p></div>
+          <div class="app-item" onclick="openApp('https://www.google.com/shopping')">
+            <img src="Assets/GoogleApps/Shopping.png" alt="Shopping"><p>Shopping</p></div>
+          <div class="app-item" onclick="openApp('https://docs.google.com/videos')">
+            <img src="Assets/GoogleApps/Vid.png" alt="Videos"><p>Vid</p></div>
+          <div class="app-item" onclick="openApp('https://www.google.com/finance')">
+            <img src="Assets/GoogleApps/Finance.png" alt="Finance"><p>Finance</p></div>
+          <div class="app-item" onclick="openApp('https://docs.google.com/document')">
+            <img src="Assets/GoogleApps/Docs.png" alt="Docs"><p>Docs</p></div>
+          <div class="app-item" onclick="openApp('https://docs.google.com/spreadsheets')">
+            <img src="Assets/GoogleApps/Sheets.png" alt="Sheets"><p>Sheets</p></div>
+          <div class="app-item" onclick="openApp('https://docs.google.com/presentation')">
+            <img src="Assets/GoogleApps/Slides.png" alt="Slides"><p>Slides</p></div>
+          <div class="app-item" onclick="openApp('https://books.google.com')">
+            <img src="Assets/GoogleApps/Books.png" alt="Books"><p>Books</p></div>
+          <div class="app-item" onclick="openApp('https://classroom.google.com')">
+            <img src="Assets/GoogleApps/Classroom.png" alt="Classroom"><p>Classroom</p></div>
+          <div class="app-item" onclick="openApp('https://earth.google.com')">
+            <img src="Assets/GoogleApps/Earth.png" alt="Earth"><p>Earth</p></div>
+          <div class="app-item" onclick="openApp('https://www.google.com/interests/saved')">
+            <img src="Assets/GoogleApps/Saved.png" alt="Saved"><p>Saved</p></div>
+          <div class="app-item" onclick="openApp('https://artsandculture.google.com/')">
+            <img src="Assets/GoogleApps/ArtsandCulture.png" alt="Arts and Culture"><p>Arts & Culture</p></div>
+          <div class="app-item" onclick="openApp('https://ads.google.com/')">
+            <img src="Assets/GoogleApps/GoogleAds.png" alt="Google Ads"><p>Google Ads</p></div>
+          <div class="app-item" onclick="openApp('https://www.google.com/')">
+            <img src="Assets/GoogleApps/MerchantCenter.png" alt="Merchant Center"><p>Merchant Center</p></div>
+          <div class="app-item" onclick="openApp('https://one.google.com/')">
+            <img src="Assets/GoogleApps/GoogleOne.png" alt="Google One"><p>Google One</p></div>
+          <div class="app-item" onclick="openApp('https://www.google.com/travel')">
+            <img src="Assets/GoogleApps/Travel.png" alt="Travel"><p>Travel</p></div>
+          <div class="app-item" onclick="openApp('https://docs.google.com/forms')">
+            <img src="Assets/GoogleApps/Forms.png" alt="Forms"><p>Forms</p></div>
+          <div class="app-item" onclick="openApp('https://chromewebstore.google.com/')">
+            <img src="Assets/GoogleApps/chromewebstore.png" alt="Chrome Web Store">
+            <p>Chrome Web Store</p></div>
+          <div class="app-item" onclick="openApp('https://passwords.google.com/')">
+            <img src="Assets/GoogleApps/PasswordsManager.png" alt="Passwords Manager"><p>Passwords Manager</p></div>
+          <div class="app-item" onclick="openApp('https://analytics.google.com/analytics/web/provision')">
+            <img src="Assets/GoogleApps/GoogleAnalytics.png" alt="Analytics">
+            <p>Google Analytics</p></div>
+          <div class="app-item" onclick="openApp('https://wallet.google.com/')"><img src="Assets/GoogleApps/Wallet.png" alt="Wallet"><p>Wallet</p></div>
+          <div class="app-item" onclick="openApp('https://notebooklm.google.com/')"><img src="Assets/GoogleApps/NotebookLM.png" alt="NotebookLM"><p>Notebook LM</p></div>
+          <div class="app-item" onclick="openApp('https://tasks.google.com/')"><img src="Assets/GoogleApps/Tasks.png" alt="Tasks"><p>Tasks</p></div>
+        </div>
+      </div>
+
+      <!-- AI Panel -->
+      <aside id="aiPanel" class="ai-panel" aria-hidden="true">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <h3 style="margin:0;color:var(--primary)">AI Tools</h3>
+          <button id="aiPanelClose" class="corner-btn secondary">Close</button>
+        </div>
+        <p style="color:var(--muted);font-size:13px;margin-top:6px">Quick access to AI assistants</p>
+        <div class="ai-list">
+          <div class="ai-item" data-url="https://chat.openai.com/">
+            <div class="icon"><i class="fa-brands fa-openai"></i></div>
+            <div><strong>ChatGPT</strong><div style="font-size:12px;color:var(--muted)">OpenAI conversational assistant</div></div>
+          </div>
+          <div class="ai-item" data-url="https://copilot.microsoft.com/">
+            <div class="icon"><i class="fa-brands fa-github"></i></div>
+            <div><strong>Copilot</strong><div style="font-size:12px;color:var(--muted)">Microsoft Copilot</div></div>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+
+    <script>
+      // Utilities
+      const $ = (sel) => document.querySelector(sel);
+      const $$ = (sel) => document.querySelectorAll(sel);
+
+      // Time & Date
+      function updateClock(){
+        const now = new Date();
+        const h = String(now.getHours()).padStart(2,'0');
+        const m = String(now.getMinutes()).padStart(2,'0');
+        const s = String(now.getSeconds()).padStart(2,'0');
+        $('#hours').textContent = h; $('#minutes').textContent = m; $('#seconds').textContent = s;
+        const opts = { weekday:'long', year:'numeric', month:'long', day:'numeric' };
+        $('#date').textContent = now.toLocaleDateString(undefined,opts);
+      }
+      updateClock(); setInterval(updateClock,1000);
+
+      // Google Apps Modal
+      const googleBtn = $('#googleBtn');
+      const googleModal = $('#googleModal');
+      const closeModal = $('#closeModal');
+      googleBtn.addEventListener('click',()=> googleModal.classList.toggle('open'));
+      closeModal.addEventListener('click',()=>googleModal.classList.remove('open'));
+      function openApp(url){ window.open(url,'_blank'); }
+
+      // AI Panel
+      const aiBtn = $('#aiBtn');
+      const aiPanel = $('#aiPanel');
+      const aiPanelClose = $('#aiPanelClose');
+      aiBtn.addEventListener('click',()=>{aiPanel.classList.add('open');aiPanel.setAttribute('aria-hidden','false')});
+      aiPanelClose.addEventListener('click',()=>{aiPanel.classList.remove('open');aiPanel.setAttribute('aria-hidden','true')});
+      document.querySelectorAll('.ai-item').forEach(it=>it.addEventListener('click',()=>{window.open(it.dataset.url,'_blank')}));
+
+      // Carousel
+      const slides = [
+        'Assets/fee_structure_ads.jpg',
+        'Assets/slide2.jpg',
+        'Assets/slide3.jpg'
+      ];
+      let idx = 0;
+      const slideImg = $('#slide');
+      const dotsEl = $('#dots');
+      function renderDots(){dotsEl.innerHTML='';slides.forEach((s,i)=>{const d=document.createElement('div');d.className='dot'+(i===idx?' active':'');d.addEventListener('click',()=>{idx=i;updateSlide()});dotsEl.appendChild(d)})}
+      function updateSlide(){slideImg.src = slides[idx];renderDots()}
+      $('#next').addEventListener('click',()=>{idx=(idx+1)%slides.length;updateSlide()});
+      $('#prev').addEventListener('click',()=>{idx=(idx-1+slides.length)%slides.length;updateSlide()});
+      updateSlide();
+
+      // Simple search button behavior
+      $('#searchBtn').addEventListener('click',()=>{
+        const q = $('#searchInput').value.trim();
+        if(!q) return alert('Please type a search term');
+        window.open('https://www.google.com/search?q='+encodeURIComponent(q),'_blank');
+      });
+
+      // Voice (basic) - uses Web Speech API if available
+      const voiceBtn = $('#voiceBtn');
+      let recognition;
+      if('webkitSpeechRecognition' in window || 'SpeechRecognition' in window){
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        recognition = new SpeechRecognition();
+        recognition.lang = 'en-US';
+        recognition.continuous = false;
+        recognition.interimResults = false;
+        voiceBtn.addEventListener('click',()=>{try{recognition.start()}catch(e){console.warn(e)}});
+        recognition.onresult = (e)=>{const t=e.results[0][0].transcript;$('#searchInput').value=t;$('#searchBtn').click()};
+      } else {voiceBtn.title = 'Voice not supported in this browser'; voiceBtn.addEventListener('click',()=>alert('Voice search not supported in this browser.'))}
+
+      // Location & Weather (basic) - will only set location name; temperature is mock unless user provides API key
+      const locEl = $('#location');
+      const tempEl = $('#tempVal');
+      function setLocationName(name){locEl.textContent = name}
+      if('geolocation' in navigator){navigator.geolocation.getCurrentPosition(pos=>{
+        const {latitude,longitude} = pos.coords;
+        // reverse geocode using OpenStreetMap Nominatim (no API key)
+        fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${latitude}&lon=${longitude}`)
+          .then(r=>r.json()).then(data=>{if(data && data.address){
+            const parts = [data.address.city||data.address.town||data.address.village||data.address.county, data.address.state, data.address.country].filter(Boolean);
+            setLocationName(parts.join(', '));
+          }}).catch(()=>setLocationName('Unknown location'));
+        // try a simple public weather (no API key) via open-meteo
+        fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current_weather=true&temperature_unit=celsius`)
+          .then(r=>r.json()).then(w=>{if(w && w.current_weather){tempEl.textContent = Math.round(w.current_weather.temperature)+"°C"}}).catch(()=>{});
+      },err=>{setLocationName('Location denied')})} else {setLocationName('Geo not supported')}
+
+      // Small accessibility: close modals on escape
+      document.addEventListener('keydown',e=>{if(e.key==='Escape'){googleModal.classList.remove('open');aiPanel.classList.remove('open')}})
+
+      // Links safety: ensure openApp used correctly
+      // Bookmarks & Todo are placeholders - you can wire to storage if needed
+      $('#bookmarkBtn').addEventListener('click',()=>alert('Bookmarks feature coming soon'));
+      $('#todoBtn').addEventListener('click',()=>alert('ToDo List feature coming soon'));
+
+      // Enhance: prevent nav when clicking inside modal
+      googleModal.addEventListener('click', (e)=>{ if(e.target===googleModal) googleModal.classList.remove('open');});
+
+      // Ensure images exist fallback
+      document.querySelectorAll('img').forEach(img=>img.addEventListener('error',()=>{img.src='https://via.placeholder.com/80?text=IMG'}));
+    </script>
+  </body>
+</html>
